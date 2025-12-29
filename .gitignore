@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data
+data/
+ViT/data/
+*.pkl
+*.csv
+*.h5
+*.hdf5
+
+# Model checkpoints and outputs
+checkpoints/
+ViT/checkpoints/
+*.pth
+*.pt
+*.ckpt
+models/
+outputs/
+runs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyTorch
+*.pth.tar
+
+# Matplotlib
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.pdf
+
+# Misc
+.cache/
+*.bak
