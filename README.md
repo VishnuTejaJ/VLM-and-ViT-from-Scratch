@@ -7,7 +7,7 @@ A comprehensive machine learning project implementing Vision Transformer (ViT) a
 This repository contains implementations of modern computer vision and vision-language models:
 
 - **ViT (Vision Transformer)**: Complete implementation of Vision Transformer for image classification on MNIST
-- **VLM (Vision-Language Model)**: [Coming Soon] Vision-language model implementation
+- **VLM (Vision-Language Model)**: Multimodal vision-language model on Flickr8k — a ViT-style image encoder and text encoder trained jointly with InfoNCE + SigLIP contrastive losses, plus a transformer language decoder for image-conditioned caption generation
 
 ## Repository Structure
 
@@ -23,8 +23,16 @@ VLM/
 │   ├── ViT.ipynb         # Original notebook
 │   └── README.md         # ViT documentation
 │
-├── VLM/                   # Vision-Language Model (coming soon)
-│   └── README.md         # VLM documentation
+├── VLM/                   # Vision-Language Model
+│   ├── config.py          # Model/training configuration
+│   ├── modelling_encoder.py  # Patch-based ViT image encoder + transformer text encoder
+│   ├── modelling_decoder.py  # Causal + cross-attention transformer language decoder
+│   ├── losses.py          # InfoNCE and SigLIP contrastive losses
+│   ├── dataset.py         # Flickr8k dataset, vocabulary, train/val split
+│   ├── download_flickr.py # Downloads Flickr8k via the Kaggle API
+│   ├── train.py           # Joint contrastive + captioning training script
+│   ├── inference.py       # Caption generation + retrieval demo
+│   └── VLM.ipynb          # Exploratory notebook
 │
 ├── data/                  # Datasets (auto-downloaded)
 │   └── MNIST/            # MNIST dataset
@@ -90,7 +98,19 @@ For more details, see [ViT/README.md](ViT/README.md)
 
 ### Vision-Language Model (VLM)
 
-Coming soon! This component will include multimodal learning capabilities.
+```bash
+cd VLM
+pip install -r requirements.txt
+
+# Requires a Kaggle API token in VLM/.env (KAGGLE_API_TOKEN=...)
+python download_flickr.py
+
+python train.py --epochs 5
+python inference.py --image data/Images/<some_image>.jpg \
+    --candidates "a dog running on grass" "a man riding a bike"
+```
+
+For more details, see [VLM/README.md](VLM/README.md)
 
 ## Features
 
@@ -103,12 +123,14 @@ Coming soon! This component will include multimodal learning capabilities.
 - ✅ Complete training pipeline with checkpointing
 - ✅ Visualization of predictions
 
-### VLM Implementation (Planned)
+### VLM Implementation
 
-- ⏳ Vision encoder integration
-- ⏳ Language model component
-- ⏳ Cross-modal attention
-- ⏳ Multi-task training
+- ✅ Patch-based ViT image encoder (shared with the ViT module's architecture)
+- ✅ Transformer text encoder over Flickr8k captions
+- ✅ Transformer language decoder (causal self-attention + cross-attention into image patch tokens) for caption generation
+- ✅ Joint contrastive alignment via InfoNCE and SigLIP losses
+- ✅ Custom Flickr8k data pipeline (vocabulary building, tokenization, padding, train/val split)
+- ✅ Joint training loop combining the contrastive and captioning objectives
 
 ## Results
 
@@ -132,6 +154,15 @@ A clean, modular implementation of Vision Transformer:
 - Configurable hyperparameters
 - Checkpointing and model saving
 
+### VLM Module
+
+A from-scratch multimodal vision-language model:
+
+- Separate files for encoder, decoder, losses, data, training, and inference
+- Shared ViT-style patch encoder reused from the ViT module
+- Contrastive (InfoNCE + SigLIP) and captioning objectives trained jointly
+- Checkpointing and vocabulary persistence
+
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
@@ -148,7 +179,3 @@ This project is available for educational purposes.
 ## Contact
 
 For questions or feedback, please open an issue in the repository.
-
----
-
-**Note**: This project is actively being developed. Check back for updates on the VLM component!
